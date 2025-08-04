@@ -61,22 +61,25 @@ document.addEventListener("DOMContentLoaded",()=>{
         })
 
 
+
         editBtn.addEventListener("click",()=>{
             if(!checkBox.checked){
                 taskInput.value=li.querySelector('span').textContent;
                 li.remove();
+                addTaskBtn.innerHTML="<i class='ri-check-line'></i>";
+                addTaskBtn.style.fontSize="1rem"
+
                 toggleEmptyState();
                 saveTaskTolocalStorage();
             };
 
         })
         
-
-        
         
     };
     addTaskBtn.addEventListener("click",(e)=>{
         e.preventDefault();
+        addTaskBtn.innerHTML="<i class='ri-add-large-fill'></i>";
         addTask() ;
 
     }
